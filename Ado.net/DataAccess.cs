@@ -44,7 +44,7 @@ namespace Ado.net
 
         public int InsertProducts(string conectionString) {
 
-            string Product_name, Product_description="", Product_img_url;
+            string Product_name, Product_description = "", Product_img_url;
             int rowsAffected = 0, Category_id, Product_price;
 
             string continueLoop = "y";
@@ -82,6 +82,30 @@ namespace Ado.net
             }
 
             return rowsAffected;
+        }
+
+        public void ReadData(string conectionString, string table){
+            string queryString = $"select * from {table}";
+            using (SqlConnection cn = new SqlConnection(conectionString))
+            {
+                SqlCommand cmd = new SqlCommand(queryString, cn);
+
+                try
+                {
+                    cn.Open();
+                    SqlDataReader reader = cmd.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        Console.WriteLine($"{reader[0]}, {reader[1]}, {reader[2]}, {reader[3]}, {reader[4]}, {reader[5]}");
+                    }
+                    cn.Close();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                Console.ReadLine();
+            }
         }
     }
 }
